@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aloud — listen to anything</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== LIBRARY VIEW ===================== -->
+<main id="library-view" class="view">
+  <header class="lib-header">
+    <div class="brand">
+      <span class="brand-dial" aria-hidden="true"></span>
+      <h1>Aloud</h1>
+    </div>
+    <p class="tagline">Turn anything you can read into something you can hear.</p>
+  </header>
+
+  <section class="add-panel" aria-label="Add a document">
+    <div class="add-tabs" role="tablist">
+      <button class="add-tab active" data-tab="paste" role="tab" aria-selected="true">Paste text</button>
+      <button class="add-tab" data-tab="upload" role="tab" aria-selected="false">Upload a file</button>
+    </div>
+
+    <div class="add-body" id="tab-paste">
+      <input type="text" id="paste-title" placeholder="Title (optional)" aria-label="Document title">
+      <textarea id="paste-text" rows="6" placeholder="Paste an article, an email, a chapter — anything you'd rather listen to." aria-label="Document text"></textarea>
+      <button class="btn primary" id="paste-add">Add to library</button>
+    </div>
+
+    <div class="add-body hidden" id="tab-upload">
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="file-input" accept=".txt,.md,.pdf" hidden>
+        <span class="drop-title">Drop a file here or click to browse</span>
+        <span class="drop-hint">.txt, .md and .pdf are supported</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="doc-list-wrap" aria-label="Your library">
+    <h2 class="list-heading">Library</h2>
+    <ul id="doc-list" class="doc-list"></ul>
+    <p id="empty-msg" class="empty-msg hidden">Your library is empty. Add something above to get started.</p>
+  </section>
+</main>
+
+<!-- ===================== READER VIEW ===================== -->
+<main id="reader-view" class="view hidden">
+  <header class="reader-header">
+    <button class="btn ghost" id="back-btn">&larr; Library</button>
+    <h2 id="reader-title" class="reader-title"></h2>
+    <span id="time-left" class="time-left" aria-live="off"></span>
+  </header>
+
+  <article id="reader-text" class="reader-text" aria-label="Document text"></article>
+
+  <!-- The console: playback dock styled like a radio tuner -->
+  <div class="console" role="region" aria-label="Playback controls">
+    <div class="dial-strip" id="dial-strip" title="Click to seek">
+      <div class="dial-ticks" aria-hidden="true"></div>
+      <div class="dial-needle" id="dial-needle"></div>
+    </div>
+    <div class="console-row">
+      <div class="console-group">
+        <label class="console-label" for="voice-select">Voice</label>
+        <select id="voice-select" aria-label="Voice"></select>
+      </div>
+      <div class="transport">
+        <button class="btn ghost dark" id="prev-btn" title="Previous sentence" aria-label="Previous sentence">&#9198;</button>
+        <button class="btn play" id="play-btn" aria-label="Play">
+          <svg id="icon-play" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg>
+          <svg id="icon-pause" class="hidden" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3h4v14H5zM11 3h4v14h-4z"/></svg>
+        </button>
+        <button class="btn ghost dark" id="next-btn" title="Next sentence" aria-label="Next sentence">&#9197;</button>
+      </div>
+      <div class="console-group speed-group">
+        <label class="console-label" for="rate-slider">Speed <output id="rate-value" for="rate-slider">1.0&times;</output></label>
+        <input type="range" id="rate-slider" min="0.5" max="3" step="0.1" value="1" aria-label="Playback speed">
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
