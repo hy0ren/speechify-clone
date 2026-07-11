@@ -1,0 +1,10 @@
+{
+  "name": "aloud",
+  "version": "1.0.0",
+  "description": "Aloud — a text-to-speech reader. Listen to anything, with word-by-word highlighting.",
+  "scripts": {
+    "test": "node test/smoke.js",
+    "serve": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}
